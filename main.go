@@ -15,13 +15,16 @@ var cafeList = map[string][]string{
 func mainHandle(w http.ResponseWriter, req *http.Request) {
 	var err error
 
-	// если count не указан, то возвращается 25 записей
 	count := 25
 	countStr := req.FormValue("count")
 	if countStr != "" {
 		count, err = strconv.Atoi(countStr)
 		if err != nil {
 			http.Error(w, "incorrect count", http.StatusBadRequest)
+			return
+		}
+		if count < 0 {
+			http.Error(w, "count must be greater than or equal to zero", http.StatusBadRequest)
 			return
 		}
 	}
